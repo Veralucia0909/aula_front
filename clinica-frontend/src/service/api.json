@@ -11,12 +11,12 @@
       "password": "1234abcd"
     },
     {
-      "email": "fadfa@fadfa",
+      "email": "recepcao@clinica.com",
       "password": "abcd1234",
       "id": "PjiHxZA0L-8"
     },
     {
-      "email": "dfadfa@fdfasdfasdf",
+      "email": "medico@clinica.com",
       "password": "abcd1234",
       "id": "CY29cjC1sFg"
     }
@@ -24,55 +24,207 @@
   "patients": [
     {
       "id": "1",
-      "fullName": "João",
+      "fullName": "João Pereira da Silva",
       "gender": "Masculino",
       "birthdate": "11/12/1980",
       "cpf": "958.521.251.65",
       "rg": "1215111154",
-      "maritalStatus": "Solteiro",
-      "phone": "(48)9525-56232",
+      "maritalStatus": "Casado(a)",
+      "phone": "(48) 98452-1563",
       "email": "joao@email.com",
-      "birthplace": "joao pessoa",
-      "emergencyContact": "(48)9525-56232",
-      "allergies": "alergia A, alergia B",
-      "specialCare": "cuidados",
-      "healthInsurance": "convênio X",
-      "insuranceNumber": "15155115",
-      "insuranceValidity": "15/01/2025",
+      "birthplace": "João Pessoa - PB",
+      "emergencyContact": "(48) 99125-4410",
+      "allergies": "Dipirona",
+      "specialCare": "Hipertensão controlada; medir a pressão em toda consulta",
+      "healthInsurance": "Unimed",
+      "insuranceNumber": "0 123 456789012345 6",
+      "insuranceValidity": "2027-03-31",
       "address": {
-        "cep": "88052-562",
-        "city": "florianopolis",
+        "cep": "88010-400",
+        "city": "Florianópolis",
         "state": "SC",
-        "street": "rua x",
-        "number": "32",
-        "complement": "casa",
-        "neighborhood": "centro",
-        "reference": "perto de x"
+        "street": "Rua Felipe Schmidt",
+        "number": "320",
+        "complement": "Apto 502",
+        "neighborhood": "Centro",
+        "reference": "Próximo à Praça XV de Novembro"
       }
+    },
+    {
+      "id": "2",
+      "fullName": "Maria Oliveira Santos",
+      "gender": "Feminino",
+      "birthdate": "11/12/1986",
+      "cpf": "958.521.251.74",
+      "rg": "1215111154",
+      "maritalStatus": "Solteiro(a)",
+      "phone": "(48) 99631-2087",
+      "email": "maria@email.com",
+      "birthplace": "São Paulo - SP",
+      "emergencyContact": "(48) 98877-3302",
+      "allergies": "Poeira e ácaros (rinite alérgica)",
+      "specialCare": "Nenhum",
+      "healthInsurance": "Bradesco Saúde",
+      "insuranceNumber": "987 654 321 0001",
+      "insuranceValidity": "2027-08-31",
+      "address": {
+        "cep": "88015-200",
+        "city": "Florianópolis",
+        "state": "SC",
+        "street": "Rua Bocaiúva",
+        "number": "1450",
+        "complement": "Casa",
+        "neighborhood": "Centro",
+        "reference": "Em frente à padaria da esquina"
+      }
+    },
+    {
+      "fullName": "Luciano Martins",
+      "gender": "Masculino",
+      "birthdate": "1980-11-11",
+      "cpf": "165.165.165-16",
+      "rg": "15111161",
+      "maritalStatus": "Solteiro(a)",
+      "phone": "(48) 99714-5588",
+      "email": "luciano.martins@email.com",
+      "birthplace": "Florianópolis",
+      "emergencyContact": "(48) 98820-1177",
+      "allergies": "Nenhuma",
+      "specialCare": "Nenhum",
+      "healthInsurance": "SulAmérica",
+      "insuranceNumber": "88 7766 5544 3322",
+      "insuranceValidity": "2027-04-20",
+      "address": {
+        "cep": "88054-633",
+        "city": "Florianópolis",
+        "state": "SC",
+        "street": "Servidão Manoel Monteiro",
+        "number": "484",
+        "complement": "Casa",
+        "neighborhood": "Canasvieiras",
+        "reference": "Próximo ao centrinho de Canasvieiras"
+      },
+      "id": "3"
     }
   ],
   "consults": [
     {
       "patientId": 2,
-      "reason": "Resfriado 2",
-      "date": "2023-07-27",
-      "time": "15:30",
-      "description": "fdfadsfasdf ",
-      "medication": "fdf asdf asfdasdf a",
-      "dosagePrecautions": "fdaf dfasd a",
+      "reason": "Resfriado comum",
+      "date": "2026-08-14",
+      "time": "09:30",
+      "description": "Coriza, espirros e dor de garganta há 3 dias. Sem febre. Pulmões limpos na ausculta.",
+      "medication": "Paracetamol 750 mg; soro fisiológico nasal",
+      "dosagePrecautions": "Paracetamol: 1 comprimido a cada 6 horas se dor, por até 5 dias. Soro: 2 jatos em cada narina 3 vezes ao dia. Beber bastante água e retornar se houver febre ou falta de ar.",
+      "id": "1"
+    },
+    {
+      "patientId": 2,
+      "reason": "Retorno – rinite alérgica",
+      "date": "2026-09-02",
+      "time": "14:00",
+      "description": "Espirros e nariz entupido pela manhã, piora com poeira. Resfriado anterior resolvido.",
+      "medication": "Loratadina 10 mg",
+      "dosagePrecautions": "1 comprimido por dia, por 10 dias. Pode causar sonolência leve. Manter o ambiente arejado e evitar poeira.",
       "id": "2"
+    },
+    {
+      "patientId": 1,
+      "reason": "Síndrome gripal",
+      "date": "2026-07-21",
+      "time": "10:15",
+      "description": "Febre de 38,5 °C, dor no corpo e tosse seca há 2 dias. Solicitado teste rápido para COVID-19 e influenza.",
+      "medication": "Paracetamol 750 mg (paciente alérgico a dipirona)",
+      "dosagePrecautions": "1 comprimido a cada 6 horas se febre ou dor. Repouso, hidratação e isolamento até o resultado do teste. Retornar se houver falta de ar.",
+      "id": "3"
+    },
+    {
+      "patientId": "1",
+      "reason": "Dor de cabeça",
+      "date": "2026-11-19",
+      "time": "16:00",
+      "description": "Dor de cabeça na nuca há uma semana, pior no fim do dia. Pressão arterial 12x8. Relata muitas horas no computador.",
+      "medication": "Ibuprofeno 400 mg",
+      "dosagePrecautions": "1 comprimido a cada 8 horas, após as refeições, por até 3 dias. Fazer pausas e alongamento a cada hora. Retornar se a dor piorar ou vier com vômitos.",
+      "id": "hxExqI4zOq4"
+    },
+    {
+      "patientId": "3",
+      "reason": "Check-up anual",
+      "date": "2026-10-28",
+      "time": "11:00",
+      "description": "Paciente sem queixas. Solicitados eletrocardiograma e ultrassonografia abdominal de rotina.",
+      "medication": "",
+      "dosagePrecautions": "Retornar com os resultados dos exames.",
+      "id": "4"
     }
   ],
   "exams": [
     {
-      "name": "fdafdsaf",
-      "date": "2023-07-12",
-      "time": "15:20",
-      "type": "fasdfafd",
-      "laboratory": "fsdfadsfa",
-      "documentUrl": "fdasdfafd.com.br",
-      "results": "fdafdasdfad asd",
+      "patientId": 2,
+      "name": "Hemograma completo",
+      "date": "2026-10-05",
+      "time": "08:00",
+      "type": "Exame de sangue",
+      "laboratory": "Laboratório Central",
+      "documentUrl": "https://laudos.laboratoriocentral.com.br/hemograma-0001.pdf",
+      "results": "Hemoglobina 13,2 g/dL; leucócitos 7.200/mm³; plaquetas 250.000/mm³. Valores dentro da normalidade.",
       "id": "1"
+    },
+    {
+      "patientId": 2,
+      "name": "Glicemia em jejum",
+      "date": "2026-10-05",
+      "time": "08:10",
+      "type": "Exame de sangue",
+      "laboratory": "Laboratório Central",
+      "documentUrl": "https://laudos.laboratoriocentral.com.br/glicemia-0002.pdf",
+      "results": "Glicose 92 mg/dL. Resultado normal (referência: 70 a 99 mg/dL).",
+      "id": "2"
+    },
+    {
+      "patientId": 2,
+      "name": "Raio-X de tórax",
+      "date": "2026-10-12",
+      "time": "14:30",
+      "type": "Exame de imagem",
+      "laboratory": "Centro de Imagem Floripa",
+      "documentUrl": "https://laudos.centroimagem.com.br/raiox-torax-0003.pdf",
+      "results": "Campos pulmonares sem alterações. Área cardíaca normal.",
+      "id": "3"
+    },
+    {
+      "patientId": 1,
+      "name": "Colesterol total e frações",
+      "date": "2026-09-20",
+      "time": "07:45",
+      "type": "Exame de sangue",
+      "laboratory": "Laboratório Central",
+      "documentUrl": "https://laudos.laboratoriocentral.com.br/colesterol-0004.pdf",
+      "results": "Colesterol total 210 mg/dL; HDL 48 mg/dL; LDL 135 mg/dL. Colesterol levemente acima do desejável.",
+      "id": "4"
+    },
+    {
+      "patientId": "3",
+      "name": "Eletrocardiograma",
+      "date": "2026-11-03",
+      "time": "10:00",
+      "type": "Exame cardiológico",
+      "laboratory": "Clínica Coração Sul",
+      "documentUrl": "https://laudos.coracaosul.com.br/ecg-0005.pdf",
+      "results": "Ritmo sinusal, frequência 72 bpm. Sem alterações.",
+      "id": "5"
+    },
+    {
+      "patientId": "3",
+      "name": "Ultrassonografia abdominal",
+      "date": "2026-11-10",
+      "time": "15:15",
+      "type": "Exame de imagem",
+      "laboratory": "Centro de Imagem Floripa",
+      "documentUrl": "https://laudos.centroimagem.com.br/usg-abdome-0006.pdf",
+      "results": "Fígado, vesícula, pâncreas e rins sem alterações.",
+      "id": "6"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

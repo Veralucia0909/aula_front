@@ -1,4 +1,5 @@
-import {createContext, useContext,useState,useEffect,ReactNode} from "react"
+import {createContext, useContext,useState} from "react"
+import type {ReactNode} from "react"
 
 interface User{
     email:string
@@ -24,17 +25,11 @@ export const AuthProvider = ({
 }:AuthProviderProps)=>{
 
     //verifica se o localStorage tem a chave email preenchida
-    const [user, setUser] = useState<User | null>(null)
-
-    useEffect(()=>{
+    // O valor inicial já vem do localStorage, assim o usuário continua logado ao atualizar a página (F5)
+    const [user, setUser] = useState<User | null>(() => {
         const savedEmail = localStorage.getItem("email")
-
-        if(savedEmail){
-            setUser({
-                email:savedEmail
-            })
-        }
-    },[])
+        return savedEmail ? { email: savedEmail } : null
+    })
 
     //função de login registra o valor do email preenchido na validação de entrada na chave "email" no localStorage
 

@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+/* Configuração da página na impressão do laudo */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+}

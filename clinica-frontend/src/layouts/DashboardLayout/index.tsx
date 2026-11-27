@@ -3,16 +3,16 @@ import { useAuth } from "../../context/AuthContext";
 import SideMenu from "../SideMenu";
 
 
-const DashboardLayout = ()=>{
-    const{user,logout} = useAuth()
+const DashboardLayout = () => {
+    const { user, logout } = useAuth()
 
-    return(
+    return (
         <div className="flex min-h-screen bg-gray-100">
             {/* barra lateral */}
-            <SideMenu/>
+            <SideMenu />
 
             {/* Conteúdo principal */}
-            <main className="flex flex-col">
+            <main className="flex flex-1 flex-col">
                 <header className="flex justify-between items-center bg-white p-4 shadow">
                     <h1 className="text-xl font-bold text-cyan-800">
                         Painel do Sistema
@@ -38,10 +38,10 @@ const DashboardLayout = ()=>{
 
                 </header>
 
-                    {/* aqui entra as páginas do dashboard */}
-                    <section className="flex p-6 overflow-y-auto">
-                        <Outlet/>
-                    </section>
+                {/* aqui entra as páginas do dashboard */}
+                <section className="flex flex-1 w-full p-6 overflow-y-auto">
+                    <Outlet />
+                </section>
 
             </main>
 
