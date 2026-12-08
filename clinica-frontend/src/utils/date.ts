@@ -54,3 +54,31 @@ export const calculateAge = (birthdate?: string): number | "-" => {
 
     return age;
 };
+
+// Monta uma chave "AAAA-MM-DD HH:MM" para comparar datas na ordenação
+export const toSortableDate = (date?: string, time?: string): string => {
+    const parts = splitDate(date);
+
+    if (!parts) {
+        return "";
+    }
+
+    const [day, month, year] = parts;
+    return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")} ${time || "00:00"}`;
+};
+
+export type SortOrder = "desc" | "asc";
+
+// Devolve uma cópia da lista ordenada por data e horário
+// "desc" = mais recentes primeiro | "asc" = mais antigos primeiro
+export const sortByDate = <T extends { date: string; time: string }>(
+    items: T[],
+    order: SortOrder
+): T[] => {
+    return [...items].sort((a, b) => {
+        const comparison = toSortableDate(a.date, a.time).localeCompare(
+            toSortableDate(b.date, b.time)
+        );
+        return order === "asc" ? comparison : -comparison;
+    });
+};

@@ -5,7 +5,8 @@ import { toast } from "react-toastify";
 import { useParams, useNavigate, Link } from "react-router";
 import { FaUserAlt, FaEdit, FaTrash, FaArrowLeft, FaPrint } from "react-icons/fa";
 import Modal from "../ui/Modal";
-import { formatDate, calculateAge } from "../../utils/date";
+import { formatDate, calculateAge, sortByDate } from "../../utils/date";
+import type { SortOrder } from "../../utils/date";
 
 // Endereço base da API (json-server)
 const API_URL = "http://localhost:3000";
@@ -75,6 +76,10 @@ const PatientDetail = () => {
     // Registro aguardando confirmação de exclusão
     const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
     const [isSaving, setIsSaving] = useState<boolean>(false);
+
+    // Ordem de exibição por data (começa com as mais recentes)
+    const [consultOrder, setConsultOrder] = useState<SortOrder>("desc");
+    const [examOrder, setExamOrder] = useState<SortOrder>("desc");
 
     // Busca o paciente, as consultas e os exames sempre que o id da URL mudar
     useEffect(() => {
@@ -245,6 +250,10 @@ const PatientDetail = () => {
         }
     };
 
+    // Listas ordenadas por data e horário conforme a escolha do usuário
+    const sortedConsults = sortByDate(consults, consultOrder);
+    const sortedExams = sortByDate(exams, examOrder);
+
     // ----- Telas de carregamento e paciente não encontrado -----
 
     if (isLoading) {
@@ -309,13 +318,27 @@ const PatientDetail = () => {
 
             {/* Consultas */}
             <div className="bg-white shadow rounded-2xl p-6">
-                <h2 className="text-xl font-semibold text-cyan-800 mb-4">
-                    Consultas ({consults.length})
-                </h2>
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                    <h2 className="text-xl font-semibold text-cyan-800">
+                        Consultas ({consults.length})
+                    </h2>
+                    <label htmlFor="consultOrder" className="text-sm text-gray-700 flex items-center gap-2">
+                        Ordenar por data:
+                        <select
+                            id="consultOrder"
+                            value={consultOrder}
+                            onChange={(event) => setConsultOrder(event.target.value as SortOrder)}
+                            className="border rounded-lg px-2 py-1 focus:ring-2 focus:ring-cyan-600 outline-none"
+                        >
+                            <option value="desc">Mais recentes primeiro</option>
+                            <option value="asc">Mais antigos primeiro</option>
+                        </select>
+                    </label>
+                </div>
 
                 {consults.length > 0 ? (
                     <ul className="divide-y divide-gray-200">
-                        {consults.map((consult) => (
+                        {sortedConsults.map((consult) => (
                             <li
                                 key={consult.id}
                                 className="py-4 flex flex-col sm:flex-row sm:justify-between gap-3"
@@ -367,13 +390,27 @@ const PatientDetail = () => {
 
             {/* Exames */}
             <div className="bg-white shadow rounded-2xl p-6">
-                <h2 className="text-xl font-semibold text-cyan-800 mb-4">
-                    Exames ({exams.length})
-                </h2>
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                    <h2 className="text-xl font-semibold text-cyan-800">
+                        Exames ({exams.length})
+                    </h2>
+                    <label htmlFor="examOrder" className="text-sm text-gray-700 flex items-center gap-2">
+                        Ordenar por data:
+                        <select
+                            id="examOrder"
+                            value={examOrder}
+                            onChange={(event) => setExamOrder(event.target.value as SortOrder)}
+                            className="border rounded-lg px-2 py-1 focus:ring-2 focus:ring-cyan-600 outline-none"
+                        >
+                            <option value="desc">Mais recentes primeiro</option>
+                            <option value="asc">Mais antigos primeiro</option>
+                        </select>
+                    </label>
+                </div>
 
                 {exams.length > 0 ? (
                     <ul className="divide-y divide-gray-200">
-                        {exams.map((exam) => (
+                        {sortedExams.map((exam) => (
                             <li
                                 key={exam.id}
                                 className="py-4 flex flex-col sm:flex-row sm:justify-between gap-3"

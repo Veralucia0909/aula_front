@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { FaUserAlt } from "react-icons/fa";
 import { Link } from "react-router";
 import { calculateAge } from "../../utils/date";
+import { healthInsurances } from "../../data/healthInsurances";
 
 interface Patient {
     id: string;
@@ -11,11 +12,17 @@ interface Patient {
     phone: string;
     birthdate?: string;
     healthInsurance?: string
+    allergies?: string
 }
 
 const PatientsList = () => {
     const [patients, setPatients] = useState<Patient[]>([])
     const [searchTerm, setSearchTerm] = useState<string>("")
+
+    // Filtros da busca avançada
+    const [insuranceFilter, setInsuranceFilter] = useState<string>("")
+    const [allergyFilter, setAllergyFilter] = useState<string>("")
+    const [phoneFilter, setPhoneFilter] = useState<string>("")
 
     useEffect(() => {
         const fetchPatients = async (): Promise<void> => {
@@ -41,18 +48,55 @@ const PatientsList = () => {
         setSearchTerm(event.target.value)
     }
 
-    //filtro de pacientes
+    // Deixa só os números de um texto: "(48) 98452-1563" -> "48984521563"
+    const onlyDigits = (value?: string): string => (value || "").replace(/\D/g, "")
 
-    const filteredPatients = patients.filter((patient) =>
-        [
-            patient.fullName,
-            patient.email,
-            patient.phone
-        ]
+    // Opções do filtro de convênio: a lista da clínica + convênios que já existem nos pacientes
+    const insuranceOptions = Array.from(
+        new Set([
+            ...healthInsurances,
+            ...patients
+                .map((patient) => patient.healthInsurance)
+                .filter((insurance): insurance is string => Boolean(insurance))
+        ])
+    ).sort((a, b) => a.localeCompare(b, "pt-BR"))
+
+    // Busca avançada: o paciente precisa passar em TODOS os filtros preenchidos
+    const filteredPatients = patients.filter((patient) => {
+        // 1. Busca geral por nome, email ou telefone
+        const matchesSearch = [patient.fullName, patient.email, patient.phone]
             .join(" ")
             .toLowerCase()
-            .includes(searchTerm.toLowerCase())
-    )
+            .includes(searchTerm.toLowerCase().trim())
+
+        // 2. Convênio exatamente igual ao escolhido (vazio = todos)
+        const matchesInsurance =
+            insuranceFilter === "" || patient.healthInsurance === insuranceFilter
+
+        // 3. Alergia contém o texto digitado (ex.: "dipirona")
+        const matchesAllergy =
+            allergyFilter.trim() === "" ||
+            (patient.allergies || "").toLowerCase().includes(allergyFilter.toLowerCase().trim())
+
+        // 4. Telefone comparando só os números, com ou sem parênteses e traço
+        const matchesPhone =
+            onlyDigits(phoneFilter) === "" ||
+            onlyDigits(patient.phone).includes(onlyDigits(phoneFilter))
+
+        return matchesSearch && matchesInsurance && matchesAllergy && matchesPhone
+    })
+
+    // Indica se algum filtro está ativo, para mostrar o botão de limpar
+    const hasActiveFilters =
+        searchTerm !== "" || insuranceFilter !== "" || allergyFilter !== "" || phoneFilter !== ""
+
+    // Limpa a busca e todos os filtros
+    const clearFilters = (): void => {
+        setSearchTerm("")
+        setInsuranceFilter("")
+        setAllergyFilter("")
+        setPhoneFilter("")
+    }
 
     return (
         <div className="bg-white shadow rounded-2xl p-6 mt-8">
@@ -78,6 +122,71 @@ const PatientsList = () => {
                     placeholder="Digite seu nome, email ou telefone"
                     className="border rounded-lg px-3 py-2 w-full sm:w-80 focus:ring-2 focus:ring-cyan-600 outline-none"
                 />
+            </div>
+
+            {/* Busca avançada */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+                <div>
+                    <label htmlFor="insuranceFilter" className="block text-sm text-gray-700 font-medium mb-1">
+                        Convênio
+                    </label>
+                    <select
+                        id="insuranceFilter"
+                        value={insuranceFilter}
+                        onChange={(event) => setInsuranceFilter(event.target.value)}
+                        className="border rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-cyan-600 outline-none"
+                    >
+                        <option value="">Todos os convênios</option>
+                        {insuranceOptions.map((insurance) => (
+                            <option key={insurance} value={insurance}>
+                                {insurance}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+
+                <div>
+                    <label htmlFor="allergyFilter" className="block text-sm text-gray-700 font-medium mb-1">
+                        Alergia
+                    </label>
+                    <input
+                        type="text"
+                        id="allergyFilter"
+                        value={allergyFilter}
+                        onChange={(event) => setAllergyFilter(event.target.value)}
+                        placeholder="Ex.: dipirona"
+                        className="border rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-cyan-600 outline-none"
+                    />
+                </div>
+
+                <div>
+                    <label htmlFor="phoneFilter" className="block text-sm text-gray-700 font-medium mb-1">
+                        Telefone
+                    </label>
+                    <input
+                        type="text"
+                        id="phoneFilter"
+                        value={phoneFilter}
+                        onChange={(event) => setPhoneFilter(event.target.value)}
+                        placeholder="Ex.: 98452"
+                        className="border rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-cyan-600 outline-none"
+                    />
+                </div>
+            </div>
+
+            <div className="flex items-center justify-between mb-4 text-sm text-gray-600">
+                <span>
+                    {filteredPatients.length} de {patients.length} pacientes
+                </span>
+                {hasActiveFilters && (
+                    <button
+                        type="button"
+                        onClick={clearFilters}
+                        className="text-cyan-700 font-semibold hover:underline cursor-pointer"
+                    >
+                        Limpar filtros
+                    </button>
+                )}
             </div>
 
 
